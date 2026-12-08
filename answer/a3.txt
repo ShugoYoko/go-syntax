@@ -1,0 +1,151 @@
+##5.参照型##
+1)
+package main
+
+import "fmt"
+
+func output(s ...string) {
+	for _, v := range s {
+		fmt.Println(v)
+	}
+}
+
+func main() {
+	output("A", "B", "C")
+	e := []string{"D", "E", "F"}
+	output(e...)
+	var a []int
+	a = append(a, 1, 2, 3)
+	b := make([]int, len(a))
+	copy(b, a)
+	b[0] = 5
+	fmt.Println(b[0])
+	c := []string{"A", "B", "C", "D", "E"}
+	d := c[2:4]
+	fmt.Println(d)
+}
+2)
+package main
+
+import "fmt"
+
+func main() {
+	m1 := make(map[int]string)
+	m1[1] = "A"
+	fmt.Println(m1[1])
+	_, ok := m1[9]
+	fmt.Println(ok)
+	m2 := map[int]string{1: "東京", 2: "神奈川", 3: "大阪"}
+	fmt.Println(len(m2))
+	delete(m2, 2) //key=2で削除
+	for k, v := range m2 {
+		fmt.Printf("%d %s\n", k, v)
+	}
+}
+3)
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+	var p *int
+	var i int
+	p = &i
+	i = 2
+	*p = 5
+	fmt.Println(p, *p, i)
+
+	ch := make(chan string)
+	select {
+	case msg := <-ch:
+		fmt.Println("受信データ:", msg)
+	default:
+		fmt.Println("受信データなし")
+	}
+
+	go func() {
+		time.Sleep(1 * time.Second)
+		ch <- "遅延データ"
+	}()
+
+	time.Sleep(2 * time.Second)
+	msg := <-ch
+	fmt.Println("main処理:", msg)
+}
+4)
+nil panic
+
+##6.構造体##
+1)
+package main
+
+import "fmt"
+
+type Adress struct {
+	Code int
+}
+type User struct {
+	Name   string
+	Adress Adress
+}
+
+func main() {
+	var u1 User
+	u1.Name = "A"
+	u2 := User{
+		Name: "B", Adress: Adress{
+			Code: 100,
+		},
+	}
+	fmt.Println(u2.Adress.Code)
+	p1 := new(Adress{Code: 200})
+	p2 := &Adress{Code: 300}
+	fmt.Println(p1.Code, p2.Code)
+}
+2)
+package main
+
+import "fmt"
+
+type Animal interface {
+	Bark()
+	GetName() string
+}
+
+type Dog struct {
+	Name string
+}
+
+type Cat struct {
+	Name string
+}
+
+func (d *Dog) Bark() {
+	fmt.Println("ワンワン")
+}
+
+func (c *Cat) Bark() {
+	fmt.Println("ニャー")
+}
+
+func (d *Dog) GetName() string {
+	return d.Name
+}
+
+func (c *Cat) GetName() string {
+	return c.Name
+}
+
+func main() {
+	animals := []Animal{
+		&Dog{Name: "ポチ"},
+		&Cat{Name: "タマ"},
+	}
+	for _, v := range animals {
+		v.Bark()
+		fmt.Println("名前:", v.GetName())
+	}
+}

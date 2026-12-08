@@ -1,0 +1,91 @@
+##1.パッケージ、変数##
+1)
+go mod init github.com/ShugoYoko/go-syntax
+go run .
+2)
+エントリーポイント：main パッケージの関数main からプログラムが始まる
+package main
+
+import "fmt"
+
+/*
+複数行コメント
+*/
+func main() {
+	//単一行コメント
+	fmt.Println("Hello")
+}
+3)
+package main
+
+import "fmt"
+
+func main() {
+	var x, y, z int
+	x, y, z = 1, 2, 3
+	var (
+		h, i int
+		id   string
+	)
+	h, i = 4, 5
+	id = "test"
+	j := 5
+	fmt.Println(x, y, z, h, i, id, j)
+}
+
+##2.基本型、演算子、定数##
+1)true,false
+2)
+package main
+
+import "fmt"
+
+func main() {
+	a := 12.0
+	b := int(a)
+	fmt.Println(b)
+	c := 1.25e-3
+	fmt.Printf("%f\n", c)
+	fmt.Printf("%T\n", c)
+}
+3)
+package main
+
+import "fmt"
+
+func main() {
+	s := "test"
+	for _, v := range s {
+		fmt.Println(string(v))
+	}
+}
+記号：``
+4)
+package main
+
+import "fmt"
+
+func main() {
+	a := [3]int{1, 2, 3}
+	a[0] = 0
+	fmt.Println(a)
+	var b [4]int
+	fmt.Println(b[0])
+}
+5)
+interface
+6)
+[%] , [== , != , < , >=] , [&& , ||]
+7)
+package main
+
+import "fmt"
+
+func main() {
+	const (
+		A = int(3)
+		B
+		C
+	)
+	fmt.Println(A, B, C)
+}

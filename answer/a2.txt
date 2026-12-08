@@ -1,0 +1,113 @@
+##3.関数##
+1)
+package main
+
+import "fmt"
+
+func swap(x, y string) (string, string) {
+	return y, x
+}
+
+func output(f func(x, y int) int, a int, b int) {
+	result := f(a, b)
+	fmt.Println(result)
+}
+
+func main() {
+	head, _ := swap("X", "Y")
+	fmt.Println(head)
+	mod := func(x, y int) int { return x % y }
+	fmt.Println(mod(10, 3))
+	output(mod, 10, 3)
+}
+2)
+package main
+
+import "fmt"
+
+func countDown() func() int {
+	count := 10
+	return func() int {
+		count -= 1
+		return count
+	}
+}
+
+func main() {
+	f := countDown()
+	fmt.Println(f())
+	fmt.Println(f())
+	fmt.Println(countDown()())
+}
+
+##4.制御構文##
+1)
+package main
+
+import "fmt"
+
+func main() {
+	if x := 10; x == 1 {
+		fmt.Println("1です")
+	} else if x == 2 {
+		fmt.Println("2です")
+	} else {
+		fmt.Println("その他")
+	}
+
+	countLoop := 0
+	for {
+		if countLoop > 2 {
+			break
+		}
+		fmt.Println("無限ループ:", countLoop)
+		countLoop++
+	}
+
+	countWh := 0
+	for countWh < 2 {
+		fmt.Println("whileループ", countWh)
+		countWh++
+	}
+
+	for i := 0; i < 5; i++ {
+		if i%2 == 0 {
+			continue
+		}
+		fmt.Println("回数ループ", i)
+	}
+
+	cities := [3]string{"Tokyo", "Pari", "London"}
+	for _, v := range cities {
+		fmt.Println(v)
+	}
+}
+2)
+package main
+
+import "fmt"
+
+func main() {
+	val := 3
+	switch val {
+	case 1, 2, 3:
+		fmt.Println("1から3")
+	default:
+		fmt.Println("それ以外")
+	}
+	switch {
+	case val%2 == 0:
+		fmt.Println("偶数")
+	default:
+		fmt.Println("それ以外")
+	}
+	var valinterface interface{} = 3
+	switch valinterface.(type) {
+	case int:
+		fmt.Println("int型")
+	default:
+		fmt.Println("それ以外")
+	}
+}
+3)
+defer文、go文

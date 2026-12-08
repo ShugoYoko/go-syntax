@@ -1,0 +1,31 @@
+##5.参照型##
+1)以下の関数を作成後、main処理を実装せよ。
+ 1-1)関数名:output 可変引数:string 処理:for文で引数の値を出力
+outputを引数["A", "B", "C"]を実行 → eにstringスライスをリテラルで作成["D", "E", "F"] → outputに e を代入
+aをintスライスで宣言 → aに[1,2,3]を追加 → bをmakeでaの長さで作成 → aをbにコピーしb[0]を5にした後出力
+cをstringスライスをリテラルで作成["A", "B", "C", "D", "E"]→ dを["C","D"]スライスで作成し出力
+2)以下の処理をmain処理を実装せよ。
+　m1にkey=int,value=stringのmapをmakeで作成 → [1,"A"]を代入後出力 → m1[9]について値と取得可否を取得後、可否を出力
+　m2にmapリテラルで作成[1-"東京", 2-"神奈川", 3-"大阪"] → m2の長さを出力後、key-2の要素を削除 → key,valueをfor文で出力しfmt.Printf("%d %s\n", k, v)
+3)以下の処理をmain処理を実装せよ。
+　intポインタ型pを宣言　→　int型のiを宣言　→　pにiのアドレスを代入　→　i=2　→　pをデリファレンスして5を代入
+　→pのアドレス値、pの値、iの値を出力
+　stringのチャネルchをmakeで作成　→　chが受信したらmsgに代入しfmt.Println("受信データ:", msg)、それ以外はfmt.Println("受信データなし")を実施
+　→1秒後chに"遅延データ"を送信する並行処理を実行　→　2秒待機後msgにchデータを送信しfmt.Println("main処理:", msg)
+4)参照型は宣言だけすると何が入っているか。チャネルをcloseしたときに送信するとどうなるか。
+
+##6.構造体##
+1)以下の構造体、main処理を実装せよ。
+　1-1 構造体)構造体:Adress プロパティ:Code int、構造体:User プロパティ:Name　string, Adress Adress
+  1-2 main処理)u1をUser型で定義し、u1のNameに"A"を代入　→　u2をリテラルで作成(Name="B",Adress=Code 100) → u2のAdress Codeを出力
+  　→p1にAdress(200)のポインタを作成し、他の方法でp2にAdress(300)のポインタを作成しp1とp2のコードを出力
+2)以下のインターフェース、構造体、main処理を実装せよ。
+ 2-1 インターフェース)名:Animal プロパティ:Bark(), GetName() string
+ 2-2 構造体)名:Dog プロパティ:Name string、名:Cat プロパティ:Name string
+ 2-3 メソッド<レシーバー:ポインター>:Dog-Bark()<fmt.Println("ワンワン")>,Cat-Bark()<fmt.Println("ニャー")>
+      GetName()はNameプロパティを返却
+ 2-4 main処理)animalsにAinmalスライスをポインターでリテラル作成<Dog-ポチ、Cat-タマ>
+ 　　→for文でBark()とGetName()の値を出力
+
+
+
